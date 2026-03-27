@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { TestSuite } from '../../types/devices';
+import { TestSuite, Device } from '../../types/devices';
 import { TestSuiteCard } from './TestSuite';
 import { DEVICES } from '../../data/devices';
 import { buildInitialSuites } from '../../data/testSuites';
@@ -14,8 +14,10 @@ async function sleep(ms: number) { return new Promise(r => setTimeout(r, ms)); }
 
 type SuiteMap = Record<string, TestSuite[]>; // deviceId → suites
 
-export function TestAutomation() {
-  const [selectedDevice, setSelectedDevice] = useState(DEVICES[0].id);
+interface Props { device: Device | null }
+
+export function TestAutomation({ device }: Props) {
+  const [selectedDevice, setSelectedDevice] = useState(device);
   const [suiteMap, setSuiteMap] = useLocalStorage<SuiteMap>(LS_KEY, {});
   const [running, setRunning] = useState(false);
 
@@ -76,7 +78,7 @@ export function TestAutomation() {
           duration,
           logs: pass
             ? [`✓ ${tc.name} completed in ${duration}ms`]
-            : [`✗ ${tc.name} failed: assertion mismatch at step ${Math.ceil(Math.random()*3)}`],
+            : [`✗ ${tc.name} failed: assertion mismatch at step ${Math.ceil(Math.random() * 3)}`],
         } : tc),
       }));
     }
