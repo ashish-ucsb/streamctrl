@@ -1,0 +1,20 @@
+services:
+  streamctrl:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runner
+    image: streamctrl:latest
+    container_name: streamctrl
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    labels:
+      - "com.streamctrl.description=Remote Streaming Device Control Dashboard"
+      - "com.streamctrl.version=1.0.0"
