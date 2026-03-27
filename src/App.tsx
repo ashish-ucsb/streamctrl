@@ -21,12 +21,12 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { id: 'fleet',      label: 'Device Fleet',    icon: Monitor    },
-  { id: 'remote',     label: 'Remote Control',  icon: Gamepad2   },
+  { id: 'fleet', label: 'Device Fleet', icon: Monitor },
+  { id: 'remote', label: 'Remote Control', icon: Gamepad2 },
   { id: 'automation', label: 'Test Automation', icon: FlaskConical },
-  { id: 'analytics',  label: 'Analytics',       icon: BarChart2  },
-  { id: 'history',    label: 'Command History', icon: ScrollText },
-  { id: 'reports',    label: 'Reports',         icon: FileText   },
+  { id: 'analytics', label: 'Analytics', icon: BarChart2 },
+  { id: 'history', label: 'Command History', icon: ScrollText },
+  { id: 'reports', label: 'Reports', icon: FileText },
 ];
 
 export default function App() {
@@ -119,12 +119,12 @@ export default function App() {
 
         {/* Content */}
         <div className="flex-1 overflow-hidden">
-          {activeTab === 'fleet'      && <div className="h-full overflow-y-auto"><DeviceFleet onSelectDevice={selectDevice} /></div>}
-          {activeTab === 'remote'     && <div className="h-full flex flex-col overflow-hidden"><RemoteControl device={selectedDevice} /></div>}
-          {activeTab === 'automation' && <div className="h-full overflow-y-auto"><TestAutomation device={selectedDevice} /></div>}
-          {activeTab === 'analytics'  && <div className="h-full overflow-y-auto"><Analytics /></div>}
-          {activeTab === 'history'    && <div className="h-full flex flex-col overflow-hidden"><CommandHistory /></div>}
-          {activeTab === 'reports'    && <div className="h-full overflow-y-auto"><Reports /></div>}
+          {activeTab === 'fleet' && <div className="h-full overflow-y-auto"><DeviceFleet onSelectDevice={selectDevice} /></div>}
+          {activeTab === 'remote' && <div className="h-full flex flex-col overflow-hidden"><RemoteControl device={selectedDevice} /></div>}
+          {activeTab === 'automation' && <div className="h-full overflow-y-auto"><TestAutomation /></div>}
+          {activeTab === 'analytics' && <div className="h-full overflow-y-auto"><Analytics /></div>}
+          {activeTab === 'history' && <div className="h-full flex flex-col overflow-hidden"><CommandHistory /></div>}
+          {activeTab === 'reports' && <div className="h-full overflow-y-auto"><Reports /></div>}
         </div>
       </main>
     </div>

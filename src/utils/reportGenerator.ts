@@ -43,16 +43,16 @@ export function generatePDFReport(config: ReportConfig): void {
     startY: y,
     head: [['Property', 'Value']],
     body: [
-      ['Device Name',  device.name],
-      ['Model',        device.model],
-      ['OS Version',   device.os],
-      ['IP Address',   device.ip],
-      ['Status',       device.status.toUpperCase()],
-      ['Active App',   device.activeApp],
+      ['Device Name', device.name],
+      ['Model', device.model],
+      ['OS Version', device.os],
+      ['IP Address', device.ip],
+      ['Status', device.status.toUpperCase()],
+      ['Active App', device.activeApp],
     ],
     theme: 'grid',
-    headStyles:  { fillColor: [24, 24, 27],  textColor: [255, 255, 255], fontSize: 8.5, fontStyle: 'bold' },
-    bodyStyles:  { fontSize: 8.5, textColor: [39, 39, 42] },
+    headStyles: { fillColor: [24, 24, 27], textColor: [255, 255, 255], fontSize: 8.5, fontStyle: 'bold' },
+    bodyStyles: { fontSize: 8.5, textColor: [39, 39, 42] },
     columnStyles: { 0: { fontStyle: 'bold', cellWidth: 52 } },
     margin: { left: 14, right: 14 },
   });
@@ -60,11 +60,11 @@ export function generatePDFReport(config: ReportConfig): void {
   y = (doc as any).lastAutoTable.finalY + 10;
 
   // ── Executive Summary ────────────────────────────────────
-  const totalTests  = testSuites.reduce((s, su) => s + su.testCases.length, 0);
-  const passed      = testSuites.reduce((s, su) => s + su.testCases.filter(t => t.status === 'pass').length, 0);
-  const failed      = testSuites.reduce((s, su) => s + su.testCases.filter(t => t.status === 'fail').length, 0);
-  const completed   = testSuites.filter(su => su.status === 'complete').length;
-  const passRate    = totalTests > 0 ? Math.round((passed / totalTests) * 100) : 0;
+  const totalTests = testSuites.reduce((s, su) => s + su.testCases.length, 0);
+  const passed = testSuites.reduce((s, su) => s + su.testCases.filter(t => t.status === 'pass').length, 0);
+  const failed = testSuites.reduce((s, su) => s + su.testCases.filter(t => t.status === 'fail').length, 0);
+  const completed = testSuites.filter(su => su.status === 'complete').length;
+  const passRate = totalTests > 0 ? Math.round((passed / totalTests) * 100) : 0;
 
   doc.setFontSize(12);
   doc.setFont('helvetica', 'bold');
@@ -76,15 +76,15 @@ export function generatePDFReport(config: ReportConfig): void {
     startY: y,
     head: [['Metric', 'Value']],
     body: [
-      ['Test Suites Run',  `${completed} / ${testSuites.length}`],
+      ['Test Suites Run', `${completed} / ${testSuites.length}`],
       ['Total Test Cases', String(totalTests)],
-      ['Passed',           String(passed)],
-      ['Failed',           String(failed)],
-      ['Pass Rate',        `${passRate}%`],
+      ['Passed', String(passed)],
+      ['Failed', String(failed)],
+      ['Pass Rate', `${passRate}%`],
     ],
     theme: 'grid',
-    headStyles:  { fillColor: [24, 24, 27], textColor: [255, 255, 255], fontSize: 8.5, fontStyle: 'bold' },
-    bodyStyles:  { fontSize: 8.5, textColor: [39, 39, 42] },
+    headStyles: { fillColor: [24, 24, 27], textColor: [255, 255, 255], fontSize: 8.5, fontStyle: 'bold' },
+    bodyStyles: { fontSize: 8.5, textColor: [39, 39, 42] },
     columnStyles: { 0: { fontStyle: 'bold', cellWidth: 60 } },
     margin: { left: 14, right: 14 },
   });
@@ -118,10 +118,7 @@ export function generatePDFReport(config: ReportConfig): void {
           tc.duration ? `${tc.duration}ms` : '—',
         ]),
         theme: 'striped',
-        headStyles: [
-          { fillColor: [39, 39, 42], textColor: [228, 228, 231], fontSize: 8.5, fontStyle: 'bold' },
-          { fillColor: [63, 63, 70], textColor: [212, 212, 216], fontSize: 8 },
-        ],
+        headStyles: { fillColor: [39, 39, 42], textColor: [228, 228, 231], fontSize: 8, fontStyle: 'bold' },
         bodyStyles: { fontSize: 8 },
         columnStyles: { 1: { cellWidth: 28, halign: 'center' }, 2: { cellWidth: 28, halign: 'right' } },
         margin: { left: 14, right: 14 },
