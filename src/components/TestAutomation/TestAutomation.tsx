@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { TestSuite, Device } from '../../types/devices';
+import { TestSuite } from '../../types/devices';
 import { TestSuiteCard } from './TestSuite';
 import { DEVICES } from '../../data/devices';
 import { buildInitialSuites } from '../../data/testSuites';
@@ -14,27 +14,25 @@ async function sleep(ms: number) { return new Promise(r => setTimeout(r, ms)); }
 
 type SuiteMap = Record<string, TestSuite[]>; // deviceId → suites
 
-interface Props { device: Device | null }
-
-export function TestAutomation({ device }: Props) {
-  const [selectedDevice, setSelectedDevice] = useState(device);
+export function TestAutomation() {
+  const [selectedDeviceId, setSelectedDeviceId] = useState<string>(DEVICES[0].id);
   const [suiteMap, setSuiteMap] = useLocalStorage<SuiteMap>(LS_KEY, {});
   const [running, setRunning] = useState(false);
 
   // Init suites for device if not present
   useEffect(() => {
     setSuiteMap(prev => {
-      if (prev[selectedDevice]) return prev;
-      return { ...prev, [selectedDevice]: buildInitialSuites(selectedDevice) };
+      if (prev[selectedDeviceId]) return prev;
+      return { ...prev, [selectedDeviceId]: buildInitialSuites(selectedDeviceId) };
     });
-  }, [selectedDevice]);
+  }, [selectedDeviceId]);
 
-  const suites: TestSuite[] = suiteMap[selectedDevice] ?? buildInitialSuites(selectedDevice);
+  const suites: TestSuite[] = suiteMap[selectedDeviceId] ?? buildInitialSuites(selectedDeviceId);
 
   function updateSuites(updater: (suites: TestSuite[]) => TestSuite[]) {
     setSuiteMap(prev => ({
       ...prev,
-      [selectedDevice]: updater(prev[selectedDevice] ?? buildInitialSuites(selectedDevice)),
+      [selectedDeviceId]: updater(prev[selectedDeviceId] ?? buildInitialSuites(selectedDeviceId)),
     }));
   }
 
@@ -43,8 +41,8 @@ export function TestAutomation({ device }: Props) {
     setRunning(true);
 
     // Reset suite
-    updateSuites(suites =>
-      suites.map(s => s.id !== suiteId ? s : {
+    updateSuites(ss =>
+      ss.map(s => s.id !== suiteId ? s : {
         ...s,
         status: 'running',
         startTime: Date.now(),
@@ -53,14 +51,12 @@ export function TestAutomation({ device }: Props) {
       })
     );
 
-    // Run each test case
     const idx = suites.findIndex(s => s.id === suiteId);
     if (idx === -1) { setRunning(false); return; }
 
     const suite = cloneDeep(suites[idx]);
 
     for (let i = 0; i < suite.testCases.length; i++) {
-      // Mark running
       updateSuites(ss => ss.map(s => s.id !== suiteId ? s : {
         ...s,
         testCases: s.testCases.map((tc, j) => j === i ? { ...tc, status: 'running' } : tc),
@@ -83,7 +79,6 @@ export function TestAutomation({ device }: Props) {
       }));
     }
 
-    // Mark complete
     updateSuites(ss => ss.map(s => s.id !== suiteId ? s : {
       ...s,
       status: 'complete',
@@ -100,7 +95,7 @@ export function TestAutomation({ device }: Props) {
   }
 
   function reset() {
-    setSuiteMap(prev => ({ ...prev, [selectedDevice]: buildInitialSuites(selectedDevice) }));
+    setSuiteMap(prev => ({ ...prev, [selectedDeviceId]: buildInitialSuites(selectedDeviceId) }));
   }
 
   return (
@@ -108,8 +103,8 @@ export function TestAutomation({ device }: Props) {
       {/* Controls */}
       <div className="flex items-center gap-3 flex-wrap">
         <select
-          value={selectedDevice}
-          onChange={e => setSelectedDevice(e.target.value)}
+          value={selectedDeviceId}
+          onChange={e => setSelectedDeviceId(e.target.value)}
           className="bg-zinc-900 border border-zinc-700 text-zinc-200 text-sm rounded-lg px-3 py-2 focus:outline-none focus:border-cyan-700"
         >
           {DEVICES.map(d => (
